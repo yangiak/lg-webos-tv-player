@@ -352,6 +352,7 @@ for t in test/*.js; do node "$t" || break; done
 
 ## 致谢与许可
 
+- 本维护仓库延续 [Tim-rppl/lg-webos-tv-player](https://github.com/Tim-rppl/lg-webos-tv-player)，保留 Tim-rppl 及 contributors 的作者署名与 MIT 原文，详见 [NOTICE](NOTICE.md)。
 - 代码以 [MIT License](LICENSE) 开源。
 - 播放 m3u8 使用 [hls.js](https://github.com/video-dev/hls.js)（Apache-2.0，许可见 `webos-app/vendor/hls.js-LICENSE.txt`）。
 - 拼音输入法字库由 [mozillazg/pinyin-data](https://github.com/mozillazg/pinyin-data)（MIT）生成。

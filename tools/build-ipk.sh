@@ -36,6 +36,8 @@ printf '2.0\n' > "$TMP_DIR/debian-binary"
 DATA_ROOT="$TMP_DIR/data_root"
 mkdir -p "$DATA_ROOT/usr/palm/applications/$APP_ID"
 cp -R "$APP_DIR/"* "$DATA_ROOT/usr/palm/applications/$APP_ID/"
+# Preserve the upstream MIT license and attribution in distributed applications.
+cp "$ROOT_DIR/LICENSE" "$ROOT_DIR/NOTICE.md" "$DATA_ROOT/usr/palm/applications/$APP_ID/"
 # Files the app shares with webos-app (one path per line in shared.txt)
 if [ -f "$APP_DIR/shared.txt" ]; then
   while IFS= read -r f || [ -n "$f" ]; do

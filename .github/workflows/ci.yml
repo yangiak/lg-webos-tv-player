@@ -1,0 +1,67 @@
+name: Validate and build IPKs
+
+on:
+  push:
+    branches: [main, 'codex/**']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Chromium 68 syntax and compatibility rules
+        run: node tools/check-syntax.js
+      - name: Existing unit tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          for test in test/*.test.js; do
+            node "$test"
+          done
+
+  build:
+    needs: validate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [webos-app, live-app]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build application
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          bash tools/build-ipk.sh "${{ matrix.app }}" dist
+          python3 tools/verify-ipk.py dist/*.ipk
+          sha256sum dist/*.ipk > dist/SHA256SUMS
+      - name: Upload IPK and checksum
+        uses: actions/upload-artifact@v4
+        with:
+          name: ipk-${{ matrix.app }}-${{ github.sha }}
+          path: dist/
+          if-no-files-found: error
+          retention-days: 14
