@@ -12,7 +12,7 @@
 - [x] 完成播放器生命周期、HLS 销毁、恢复、缓存及安全静态审查，P0/P1/P2 见 docs/CODE_REVIEW.md。
 - [x] 新增自动语法检查、原有三项单元测试、双 IPK 构建和产物上传工作流。
 - [x] 验证最终改动的双 IPK 及包内容；结果写入 HANDOVER.md。
-- [ ] 推送分支、建立 PR 并核实远端 Actions 与产物。
+- [x] 推送分支、建立 [PR #1](https://github.com/yangiak/lg-webos-tv-player/pull/1) 并核实远端 Actions 与两个上传产物（首次运行48933676101成功，后续文档提交结果见 PR Checks）。
 
 ## 后续阶段（未实施）
 
